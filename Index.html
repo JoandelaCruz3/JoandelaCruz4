@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Joan Daniel de la Cruz Mercedes — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   VARIABLES
+══════════════════════════════════════ */
+:root {
+  --navy:   #1E2A3A;
+  --cyan:   #00BFFF;
+  --muted:  #555555;
+  --light:  #F4F7F9;
+  --border: #D1D9E0;
+  --text:   #1A1A2E;
+  --font:   'Inter', Arial, sans-serif;
+}
+
+/* ══════════════════════════════════════
+   BASE
+══════════════════════════════════════ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--light);
+  padding: 0;
+}
+
+/* ══════════════════════════════════════
+   TOP BAR (fija, solo web)
+══════════════════════════════════════ */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 50px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  z-index: 100;
+}
+.topbar-brand {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 0.05em;
+}
+.topbar-brand span { color: #94A3B8; }
+.pdf-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, var(--cyan), #0077B5);
+  color: #fff;
+  padding: 7px 18px;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s;
+}
+.pdf-btn:hover { opacity: 0.85; }
+
+/* ══════════════════════════════════════
+   CONTENEDOR
+══════════════════════════════════════ */
+.page {
+  max-width: 820px;
+  margin: 70px auto 60px;
+  background: #fff;
+  padding: 48px 56px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  border-radius: 4px;
+}
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+.cv-name {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.cv-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0077B5;
+  margin-bottom: 14px;
+}
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 13px;
+  color: var(--muted);
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--cyan);
+  margin-bottom: 28px;
+}
+.cv-contact a { color: #0077B5; text-decoration: none; }
+.cv-contact a:hover { text-decoration: underline; }
+
+/* ══════════════════════════════════════
+   SECCIONES
+══════════════════════════════════════ */
+.section { margin-bottom: 28px; }
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--navy);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--cyan);
+  margin-bottom: 16px;
+}
+
+/* ══════════════════════════════════════
+   RESUMEN
+══════════════════════════════════════ */
+.summary-text {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.75;
+}
+
+/* ══════════════════════════════════════
+   EXPERIENCIA / EDUCACIÓN
+══════════════════════════════════════ */
+.entry { margin-bottom: 20px; }
+.entry:last-child { margin-bottom: 0; }
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+.entry-role {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.entry-period {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  white-space: nowrap;
+}
+.entry-company {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0077B5;
+  margin-bottom: 6px;
+}
+.entry-field {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Bullets */
+.entry ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.entry ul li {
+  font-size: 13.5px;
+  color: #333;
+  padding-left: 16px;
+  position: relative;
+  margin-bottom: 5px;
+  line-height: 1.6;
+}
+.entry ul li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-size: 11px;
+  top: 3px;
+}
+
+/* Entrada sin bullets (transportación) */
+.entry-minimal .entry-header { margin-bottom: 0; }
+
+/* ══════════════════════════════════════
+   HABILIDADES & COMPETENCIAS
+══════════════════════════════════════ */
+.skill-row {
+  display: flex;
+  gap: 8px;
+  font-size: 13.5px;
+  margin-bottom: 7px;
+  line-height: 1.5;
+}
+.skill-label {
+  font-weight: 600;
+  color: var(--navy);
+  min-width: 170px;
+  flex-shrink: 0;
+}
+.skill-value { color: #333; }
+
+/* ══════════════════════════════════════
+   CERTIFICACIONES / CURSOS
+══════════════════════════════════════ */
+.cert-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 24px;
+}
+.cert-list li {
+  font-size: 13px;
+  color: #333;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.5;
+}
+.cert-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-size: 10px;
+  top: 3px;
+}
+
+.course-list {
+  list-style: none;
+  padding: 0;
+}
+.course-list li {
+  font-size: 13.5px;
+  color: #333;
+  padding-left: 16px;
+  position: relative;
+  margin-bottom: 5px;
+}
+.course-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-size: 11px;
+  top: 3px;
+}
+
+/* ══════════════════════════════════════
+   IDIOMAS
+══════════════════════════════════════ */
+.lang-row {
+  display: flex;
+  gap: 32px;
+  font-size: 13.5px;
+}
+.lang-item strong { color: var(--navy); }
+
+/* ══════════════════════════════════════
+   PRINT / PDF
+══════════════════════════════════════ */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  .topbar { display: none !important; }
+
+  body {
+    background: #fff !important;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .page {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Evitar cortes */
+  .entry, .skill-row, .section { page-break-inside: avoid; break-inside: avoid; }
+  .section-title { page-break-after: avoid; break-after: avoid; }
+
+  /* Tipografía print */
+  .cv-name    { font-size: 26px !important; }
+  .cv-title   { font-size: 13px !important; margin-bottom: 10px !important; }
+  .cv-contact { font-size: 10.5px !important; padding-bottom: 12px !important; margin-bottom: 18px !important; }
+  .section-title { font-size: 9.5px !important; margin-bottom: 10px !important; }
+  .summary-text { font-size: 11px !important; }
+  .entry-role   { font-size: 11.5px !important; }
+  .entry-period { font-size: 10px !important; }
+  .entry-company { font-size: 11px !important; margin-bottom: 4px !important; }
+  .entry ul li  { font-size: 10.5px !important; margin-bottom: 3px !important; }
+  .skill-row    { font-size: 10.5px !important; margin-bottom: 4px !important; }
+  .skill-label  { min-width: 140px !important; }
+  .cert-list li { font-size: 10px !important; }
+  .course-list li { font-size: 10.5px !important; }
+  .lang-row     { font-size: 10.5px !important; }
+  .entry        { margin-bottom: 13px !important; }
+  .section      { margin-bottom: 18px !important; }
+
+  /* Colores para impresión */
+  .cv-name, .entry-role, .skill-label { color: #1E2A3A !important; }
+  .cv-title, .entry-company { color: #0077B5 !important; }
+  .section-title { color: #1E2A3A !important; border-bottom-color: #00BFFF !important; }
+  .entry ul li::before, .cert-list li::before, .course-list li::before { color: #00BFFF !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cv-contact { border-bottom-color: #00BFFF !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  /* Certs en 2 columnas */
+  .cert-list { grid-template-columns: 1fr 1fr !important; gap: 3px 20px !important; }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 700px) {
+  .page { padding: 24px 20px; margin: 60px 10px 40px; }
+  .cert-list { grid-template-columns: 1fr; }
+  .skill-label { min-width: 130px; }
+  .topbar-brand { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    joan-daniel.cv <span>· ATS</span>
+  </div>
+  <button class="pdf-btn" onclick="window.print()">
+    <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    Descargar PDF
+  </button>
+</header>
+
+<!-- DOCUMENTO -->
+<div class="page">
+
+  <!-- HEADER -->
+  <h1 class="cv-name">Joan Daniel de la Cruz Mercedes</h1>
+  <div class="cv-title">Data Scientist &amp; BI Analyst &nbsp;|&nbsp; Control de Gestión</div>
+  <div class="cv-contact">
+    <span>📍 Santo Domingo, República Dominicana</span>
+    <span>📞 829 573 2823</span>
+    <a href="mailto:joan.delacruzm@gmail.com">✉ joan.delacruzm@gmail.com</a>
+    <a href="https://www.linkedin.com/in/joan-de-la-cruz-3ba49a3a" target="_blank">🔗 linkedin.com/in/joan-de-la-cruz-3ba49a3a</a>
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="section">
+    <div class="section-title">Resumen Profesional</div>
+    <p class="summary-text">
+      Analista de datos con más de 9 años de experiencia en Grupo Ramos, especializado en convertir datos en decisiones estratégicas. Experiencia en construcción de dashboards interactivos en Power BI, automatización de reportes con Python y SQL, y modelos predictivos (Prophet, BERTopic, LightGBM) aplicados al retail. Actualmente cursando Maestría en Big Data e Inteligencia de Negocios (UAPA). Orientado a roles de Business Intelligence, Analítica de Datos y Ciencia de Datos.
+    </p>
+  </div>
+
+  <!-- EXPERIENCIA -->
+  <div class="section">
+    <div class="section-title">Experiencia Profesional</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-role">Analista de Control de Gestión II</span>
+        <span class="entry-period">Abril 2025 – Presente</span>
+      </div>
+      <div class="entry-company">Grupo Ramos · Sirena</div>
+      <ul>
+        <li>Modelado de proyecciones de transacciones y ticket promedio para el Año Fiscal 2026 (modelos determinísticos y Prophet).</li>
+        <li>Automatización de pipelines de datos en Python para análisis de satisfacción al cliente (NLP, BERTopic).</li>
+        <li>Desarrollo de dashboards ejecutivos en Power BI y HTML con visualizaciones interactivas.</li>
+        <li>Análisis de impacto de apertura de tiendas propias y de la competencia mediante modelos estadísticos.</li>
+        <li>Producción de reportes y análisis para audiencias a nivel VP y gerencial.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-role">Analista de Logística</span>
+        <span class="entry-period">Marzo 2023 – Abril 2025 &nbsp;(2 años 1 mes)</span>
+      </div>
+      <div class="entry-company">Grupo Ramos · Sirena</div>
+      <ul>
+        <li>Gestión y análisis de KPIs logísticos de distribución y cadena de suministro.</li>
+        <li>Construcción de reportes de costos, inventarios y productividad operacional.</li>
+        <li>Automatización de procesos mediante Excel avanzado y SQL Server.</li>
+        <li>Soporte analítico para decisiones de compras, inventarios y operación de centros de distribución.</li>
+      </ul>
+    </div>
+
+    <div class="entry entry-minimal">
+      <div class="entry-header">
+        <span class="entry-role">Analista de Transportación</span>
+        <span class="entry-period">Enero 2022 – Marzo 2023 &nbsp;(1 año 2 meses)</span>
+      </div>
+      <div class="entry-company">Grupo Ramos · Sirena</div>
+    </div>
+
+    <div class="entry entry-minimal">
+      <div class="entry-header">
+        <span class="entry-role">Asistente de Transportación</span>
+        <span class="entry-period">Enero 2017 – Enero 2022 &nbsp;(5 años)</span>
+      </div>
+      <div class="entry-company">Grupo Ramos · Sirena</div>
+    </div>
+  </div>
+
+  <!-- EDUCACIÓN -->
+  <div class="section">
+    <div class="section-title">Educación</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-role">Maestría en Big Data e Inteligencia de Negocios</span>
+        <span class="entry-period">Enero 2025 – Marzo 2027</span>
+      </div>
+      <div class="entry-company">Universidad Abierta para Adultos (UAPA)</div>
+      <div class="entry-field">Ciencias de la Computación · Ingeniería de Datos &nbsp;·&nbsp; En curso</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-role">Licenciatura en Contabilidad y Finanzas</span>
+        <span class="entry-period">2008 – 2016</span>
+      </div>
+      <div class="entry-company">Universidad del Caribe, República Dominicana</div>
+    </div>
+  </div>
+
+  <!-- HABILIDADES TÉCNICAS -->
+  <div class="section">
+    <div class="section-title">Habilidades Técnicas</div>
+    <div class="skill-row"><span class="skill-label">Python</span><span class="skill-value">Pandas, NumPy, Prophet, BERTopic, Scikit-learn, LightGBM</span></div>
+    <div class="skill-row"><span class="skill-label">Business Intelligence</span><span class="skill-value">Power BI, DAX, diseño de dashboards ejecutivos</span></div>
+    <div class="skill-row"><span class="skill-label">Bases de Datos</span><span class="skill-value">SQL Server, consultas complejas, ETL, Stored Procedures</span></div>
+    <div class="skill-row"><span class="skill-label">Excel y VBA</span><span class="skill-value">Tablas dinámicas, Power Query, automatización con VBA</span></div>
+    <div class="skill-row"><span class="skill-label">Machine Learning</span><span class="skill-value">Modelos de series de tiempo, NLP, forecasting a nivel de SKUs</span></div>
+    <div class="skill-row"><span class="skill-label">Visualización Web</span><span class="skill-value">HTML, CSS, D3.js, Leaflet.js, Three.js</span></div>
+    <div class="skill-row"><span class="skill-label">R</span><span class="skill-value">Análisis estadístico básico</span></div>
+  </div>
+
+  <!-- COMPETENCIAS FUNCIONALES -->
+  <div class="section">
+    <div class="section-title">Competencias Funcionales</div>
+    <div class="skill-row"><span class="skill-label">Ciencia de Datos</span><span class="skill-value">Minería de datos, Aprendizaje automático, Procesamiento de lenguaje natural, Estadística, Visualización de datos</span></div>
+    <div class="skill-row"><span class="skill-label">Business Intelligence</span><span class="skill-value">Inteligencia empresarial, KPIs e indicadores, Toma de decisiones basada en datos, Análisis de negocio</span></div>
+    <div class="skill-row"><span class="skill-label">Operaciones y Finanzas</span><span class="skill-value">Cadena de suministro, Administración logística, Finanzas gerenciales, Análisis financiero, Contabilidad</span></div>
+    <div class="skill-row"><span class="skill-label">Interpersonales</span><span class="skill-value">Facilidad de adaptación, Liderazgo de proyectos, Resolución de problemas, Metodologías ágiles (Scrum)</span></div>
+  </div>
+
+  <!-- CERTIFICACIONES -->
+  <div class="section">
+    <div class="section-title">Certificaciones</div>
+    <ul class="cert-list">
+      <li>Introducción a Python – DataCamp (may. 2026)</li>
+      <li>Estadística y Probabilidad – Platzi (abr. 2025)</li>
+      <li>Visualización de Datos para BI – Platzi (ene. 2025)</li>
+      <li>Excel Avanzado para Análisis de Datos – Platzi (ene. 2025)</li>
+      <li>Excel: Automatizaciones con VBA – LinkedIn (ago. 2023)</li>
+      <li>Prompt Engineering: IA Generativa – LinkedIn (feb. 2024)</li>
+      <li>Scrum Esencial – LinkedIn (may. 2024)</li>
+      <li>Fundamentos de Finanzas: Informes Financieros – LinkedIn (jul. 2023)</li>
+      <li>Finanzas para Dirigentes No Especialistas – LinkedIn (jul. 2023)</li>
+      <li>Fundamentos de la Cadena de Suministro – LinkedIn (ene. 2024)</li>
+    </ul>
+  </div>
+
+  <!-- CURSOS CORPORATIVOS -->
+  <div class="section">
+    <div class="section-title">Cursos Corporativos (Grupo Ramos)</div>
+    <ul class="course-list">
+      <li>BI con Excel y Power BI Avanzado</li>
+      <li>BI con Excel y Power BI</li>
+      <li>Excel Avanzado</li>
+    </ul>
+  </div>
+
+  <!-- IDIOMAS -->
+  <div class="section">
+    <div class="section-title">Idiomas</div>
+    <div class="lang-row">
+      <span><strong>Español</strong> — Nativo</span>
+      <span><strong>Inglés</strong> — Básico</span>
+    </div>
+  </div>
+
+</div><!-- end .page -->
+
+</body>
+</html>
